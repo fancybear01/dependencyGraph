@@ -1,3 +1,5 @@
+package main.kotlin
+
 fun parseArguments(args: Array<String>): ParseResult {
     if (args.isEmpty()) {
         return ParseResult.ShowHelp
@@ -17,7 +19,7 @@ fun parseArguments(args: Array<String>): ParseResult {
             "-h", "--help" -> {
                 return ParseResult.ShowHelp
             }
-            "-p", "--path" -> {
+            "-p", "--package" -> {
                 if (index >= args.size) {
                     errors.add(Error("Missing value for $arg"))
                 } else {

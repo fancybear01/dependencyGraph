@@ -1,3 +1,5 @@
+package main.kotlin
+
 data class Config(
     val packageName: String,
     val urlAddress: String,

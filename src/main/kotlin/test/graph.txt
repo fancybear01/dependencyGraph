@@ -1,0 +1,6 @@
+app: core utils
+core: utils
+utils:
+
+cycleA: cycleB
+cycleB: cycleA
