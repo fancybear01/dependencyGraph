@@ -1,0 +1,31 @@
+# Test repository graph
+# Format: PACKAGE: DEP1 DEP2 DEP3
+# Packages are named with capital Latin letters
+
+# Simple chain
+A: B C
+B: D
+C: D E
+D:
+E:
+
+# Cycle example
+F: G
+G: H
+H: F
+
+# Another component
+X: Y Z
+Y:
+Z: Y
+
+# Package with many dependencies
+M: N O P
+N:
+O:
+P: Q
+Q:
+
+# For filter testing
+SPECIAL: A B
+XTEST: Y
