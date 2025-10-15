@@ -9,8 +9,6 @@ repositories {
 
 dependencies {
     testImplementation(kotlin("test"))
-    implementation("info.picocli:picocli:4.7.6")
-    implementation("org.apache.commons:commons-compress:1.26.2")
 }
 
 tasks.test {
@@ -22,7 +20,7 @@ kotlin {
 }
 
 application {
-    mainClass.set("main.kotlin.cli.AppKt")
+    mainClass.set("main.kotlin.cli.MainKt")
     applicationDefaultJvmArgs = listOf(
         "-Dfile.encoding=UTF-8",
         "-Dsun.stdout.encoding=UTF-8",
@@ -31,10 +29,5 @@ application {
 }
 
 tasks.named<JavaExec>("run") {
-    args(
-        "--package", "A",
-        "--repo", "C:\\data\\graph.txt",
-        "--mode", "test",
-        "--ascii"
-    )
+    standardInput = System.`in`
 }

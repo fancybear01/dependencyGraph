@@ -2,6 +2,6 @@ package main.kotlin.model
 
 data class PackageInfo(
     val name: String,
-    val version: String? = null,
+    val version: MutableSet<String> = mutableSetOf(),
     val deps: List<String> = emptyList()
 )
