@@ -6,6 +6,7 @@ import main.kotlin.loader.DependencyGraphBuilder
 import main.kotlin.logic.CycleDetector
 import main.kotlin.logic.TreePrinter
 import main.kotlin.logic.DependencyResolver
+import main.kotlin.logic.LoadOrderCalculator
 import main.kotlin.model.Config
 import main.kotlin.model.Mode
 import main.kotlin.model.ParseResult
@@ -81,6 +82,41 @@ private fun runWithConfig(config: Config) {
 
         // Этап 3: Находим циклы
         val cycles = CycleDetector.findCycles(graph)
+
+        // Этап 4: Вычисляем порядок загрузки (если включен соответствующий режим)
+        if (config.showLoadOrder) {
+            println("\n=== Package Load Order (Stage 4) ===")
+            val loadOrderResult = LoadOrderCalculator.calculateLoadOrder(graph)
+
+            if (loadOrderResult.hasCycles) {
+                println("⚠ Warning: Graph contains cycles. Load order may be incomplete.")
+                println("Attempting alternative calculation...")
+                val alternativeOrder = LoadOrderCalculator.calculateLoadOrderWithCycles(graph)
+                println("\nLoad order (with cycle handling):")
+                alternativeOrder.forEachIndexed { index, pkg ->
+                    println("  ${index + 1}. $pkg")
+                }
+            } else {
+                println("Load order (packages should be installed in this order):")
+                loadOrderResult.order.forEachIndexed { index, pkg ->
+                    println("  ${index + 1}. $pkg")
+                }
+            }
+
+            println("\nExplanation:")
+            println("  - Packages at the beginning have no dependencies")
+            println("  - Each package can only be loaded after all its dependencies")
+            println("  - This order is computed using topological sort (Kahn's algorithm)")
+
+            if (config.mode == Mode.REAL) {
+                println("\n💡 Note: Real package managers (like apk) may use different")
+                println("   installation order due to:")
+                println("   - Virtual packages and provides/conflicts")
+                println("   - Installation hooks and triggers")
+                println("   - Optimization strategies (parallel installation)")
+                println("   - Version constraints and upgrades")
+            }
+        }
 
         // Вывод результатов
         println("\n=== Dependency Graph ===")

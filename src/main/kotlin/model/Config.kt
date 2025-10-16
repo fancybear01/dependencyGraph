@@ -7,7 +7,8 @@ data class Config(
     val path: String? = null,
     val mode: Mode,
     val isASCII: Boolean,
-    val substring: String? = null
+    val substring: String? = null,
+    val showLoadOrder: Boolean = false
 ) {
     fun printConfig() {
         println("=== Configuration ===")
@@ -17,6 +18,7 @@ data class Config(
         println("Mode: $mode")
         println("ASCII tree output: $isASCII")
         println("Filter substring: ${substring ?: "(not set)"}")
+        println("Show load order: $showLoadOrder")
         println("=====================\n")
     }
 }

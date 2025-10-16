@@ -16,6 +16,7 @@ fun parseArguments(args: Array<String>): ParseResult {
     var mode: Mode = Mode.REAL
     var isASCII = false
     var substring: String? = null
+    var showLoadOrder = false
 
     fun takeValueFor(opt: String): String? {
         if (index >= args.size) {
@@ -109,6 +110,29 @@ fun parseArguments(args: Array<String>): ParseResult {
                 substring = v.ifBlank { null }
             }
 
+            arg == "-l" || arg == "--load-order" -> {
+                if (index < args.size && !args[index].startsWith("-")) {
+                    val v = args[index++]
+                    when {
+                        v.equals("true", true) -> showLoadOrder = true
+                        v.equals("false", true) -> showLoadOrder = false
+                        else -> {
+                            errors.add("Invalid value for --load-order: '$v'. Expected true|false or flag without value")
+                        }
+                    }
+                } else {
+                    showLoadOrder = true
+                }
+            }
+            arg.startsWith("--load-order=") -> {
+                val v = arg.substringAfter("=")
+                when {
+                    v.equals("true", true) -> showLoadOrder = true
+                    v.equals("false", true) -> showLoadOrder = false
+                    else -> errors.add("Invalid value for --load-order: '$v'. Expected true|false")
+                }
+            }
+
             else -> errors.add("Unknown argument: $arg")
         }
     }
@@ -136,7 +160,8 @@ fun parseArguments(args: Array<String>): ParseResult {
                 path = path,
                 mode = mode,
                 isASCII = isASCII,
-                substring = substring
+                substring = substring,
+                showLoadOrder = showLoadOrder
             )
         )
     }

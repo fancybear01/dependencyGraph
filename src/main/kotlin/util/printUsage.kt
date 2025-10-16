@@ -22,9 +22,10 @@ fun printUsage() {
             -m, --mode test       Enable test mode
         
         Optional:
-          -a, --ascii [true|false]  Output dependencies as ASCII tree (default: false)
-          -f, --filter <substring>  Filter packages by substring (exclude from analysis)
-          -h, --help               Show this help message
+          -a, --ascii [true|false]      Output dependencies as ASCII tree (default: false)
+          -f, --filter <substring>      Filter packages by substring (exclude from analysis)
+          -l, --load-order [true|false] Show package load order (topological sort)
+          -h, --help                    Show this help message
         
         Examples:
           Real mode with Alpine Linux:
@@ -33,6 +34,9 @@ fun printUsage() {
           Test mode with test file:
             java -jar app.jar -p A --path test_graph.txt -m test --ascii
             java -jar app.jar -p B --path test_graph.txt -m test -f X
+          
+          Show load order:
+            java -jar app.jar -p A --path test_graph.txt -m test --load-order
         """.trimIndent()
     )
 }
