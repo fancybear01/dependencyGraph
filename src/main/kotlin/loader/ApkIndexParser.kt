@@ -13,7 +13,16 @@ object ApkIndexParser {
     private const val TIMEOUT = 30000
 
     fun fetchAndParse(repoUrl: String): Map<String, PackageInfo> {
-        val indexUrl = "${repoUrl.trimEnd('/')}/x86_64/APKINDEX.tar.gz"
+        // Убираем завершающий слэш
+        val baseUrl = repoUrl.trimEnd('/')
+
+        // Если URL уже содержит /x86_64, не добавляем его повторно
+        val indexUrl = if (baseUrl.endsWith("/x86_64")) {
+            "$baseUrl/APKINDEX.tar.gz"
+        } else {
+            "$baseUrl/x86_64/APKINDEX.tar.gz"
+        }
+
         println("Fetching APKINDEX from: $indexUrl")
 
         val conn = URI.create(indexUrl).toURL().openConnection() as HttpURLConnection

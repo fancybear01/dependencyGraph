@@ -17,6 +17,8 @@ fun parseArguments(args: Array<String>): ParseResult {
     var isASCII = false
     var substring: String? = null
     var showLoadOrder = false
+    var generateGraphviz = false
+    var openImage = false
 
     fun takeValueFor(opt: String): String? {
         if (index >= args.size) {
@@ -133,6 +135,52 @@ fun parseArguments(args: Array<String>): ParseResult {
                 }
             }
 
+            arg == "-g" || arg == "--graphviz" -> {
+                if (index < args.size && !args[index].startsWith("-")) {
+                    val v = args[index++]
+                    when {
+                        v.equals("true", true) -> generateGraphviz = true
+                        v.equals("false", true) -> generateGraphviz = false
+                        else -> {
+                            errors.add("Invalid value for --graphviz: '$v'. Expected true|false or flag without value")
+                        }
+                    }
+                } else {
+                    generateGraphviz = true
+                }
+            }
+            arg.startsWith("--graphviz=") -> {
+                val v = arg.substringAfter("=")
+                when {
+                    v.equals("true", true) -> generateGraphviz = true
+                    v.equals("false", true) -> generateGraphviz = false
+                    else -> errors.add("Invalid value for --graphviz: '$v'. Expected true|false")
+                }
+            }
+
+            arg == "-o" || arg == "--open-image" -> {
+                if (index < args.size && !args[index].startsWith("-")) {
+                    val v = args[index++]
+                    when {
+                        v.equals("true", true) -> openImage = true
+                        v.equals("false", true) -> openImage = false
+                        else -> {
+                            errors.add("Invalid value for --open-image: '$v'. Expected true|false or flag without value")
+                        }
+                    }
+                } else {
+                    openImage = true
+                }
+            }
+            arg.startsWith("--open-image=") -> {
+                val v = arg.substringAfter("=")
+                when {
+                    v.equals("true", true) -> openImage = true
+                    v.equals("false", true) -> openImage = false
+                    else -> errors.add("Invalid value for --open-image: '$v'. Expected true|false")
+                }
+            }
+
             else -> errors.add("Unknown argument: $arg")
         }
     }
@@ -161,7 +209,9 @@ fun parseArguments(args: Array<String>): ParseResult {
                 mode = mode,
                 isASCII = isASCII,
                 substring = substring,
-                showLoadOrder = showLoadOrder
+                showLoadOrder = showLoadOrder,
+                generateGraphviz = generateGraphviz,
+                openImage = openImage
             )
         )
     }
