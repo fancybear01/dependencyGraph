@@ -8,6 +8,9 @@ gradle
 out
 *.iml
 
+### output ###
+output
+
 ### Kotlin ###
 .kotlin
 

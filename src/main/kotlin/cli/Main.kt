@@ -7,6 +7,7 @@ import main.kotlin.logic.CycleDetector
 import main.kotlin.logic.TreePrinter
 import main.kotlin.logic.DependencyResolver
 import main.kotlin.logic.LoadOrderCalculator
+import main.kotlin.logic.GraphvizGenerator
 import main.kotlin.model.Config
 import main.kotlin.model.Mode
 import main.kotlin.model.ParseResult
@@ -118,10 +119,42 @@ private fun runWithConfig(config: Config) {
             }
         }
 
+        // Этап 5: Визуализация Graphviz
+        if (config.generateGraphviz) {
+            println("\n=== Graphviz Visualization (Stage 5) ===")
+
+            // Генерируем DOT файл
+            val dotFile = GraphvizGenerator.generateDotFile(
+                graph = graph,
+                rootPackage = config.packageName,
+                cycles = cycles,
+                outputPath = "dependency_graph_${config.packageName}.dot"
+            )
+            println("DOT file generated: $dotFile")
+
+            // Выводим DOT содержимое на экран
+            println("\n--- Graphviz DOT representation ---")
+            val dotContent = GraphvizGenerator.generateDotContent(graph, config.packageName, cycles)
+            println(dotContent)
+            println("--- End of DOT representation ---\n")
+
+            // Пытаемся сгенерировать PNG изображение
+            val imagePath = "output/dependency_graph_${config.packageName}.png"
+            val imageGenerated = GraphvizGenerator.tryGenerateImage(dotFile, imagePath)
+
+            // Открываем изображение, если указано
+            if (imageGenerated && config.openImage) {
+                GraphvizGenerator.tryOpenImage(imagePath)
+            }
+
+            println()
+        }
+
         // Вывод результатов
         println("\n=== Dependency Graph ===")
         if (config.isASCII) {
-            // ASCII дерево
+            // ASCII дерево (Этап 5 - требование 3)
+            println("ASCII Tree Representation:")
             val resolver = DependencyResolver(allPackages)
             val tree = resolver.buildTree(config.packageName)
             val printer = TreePrinter(ascii = true, filter = config.substring)

@@ -8,7 +8,9 @@ data class Config(
     val mode: Mode,
     val isASCII: Boolean,
     val substring: String? = null,
-    val showLoadOrder: Boolean = false
+    val showLoadOrder: Boolean = false,
+    val generateGraphviz: Boolean = false,
+    val openImage: Boolean = false
 ) {
     fun printConfig() {
         println("=== Configuration ===")
@@ -19,6 +21,8 @@ data class Config(
         println("ASCII tree output: $isASCII")
         println("Filter substring: ${substring ?: "(not set)"}")
         println("Show load order: $showLoadOrder")
+        println("Generate Graphviz: $generateGraphviz")
+        println("Open image: $openImage")
         println("=====================\n")
     }
 }
